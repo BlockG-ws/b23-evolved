@@ -3,7 +3,7 @@
     <CheckBox v-model="blockPcdn">尽可能阻止请求 PCDN（mcdn、yirujs 等）</CheckBox>
     <p class="cdn-switch-options-tip">
       仅重排播放接口返回的地址；播放器失败时使用后续地址。不同 CDN 不一定都返回，Akamai
-      签名地址不会被改写。
+      签名地址不会被改写。设置只影响后续的播放地址请求；当前已加载的视频需刷新页面或重新选择清晰度。
     </p>
     <div class="cdn-switch-options-list">
       <div v-for="service in orderedServices" :key="service.id" class="cdn-switch-options-row">

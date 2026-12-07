@@ -4,8 +4,9 @@ import { isPlayUrlRequest, rewritePlayUrlData } from './cdn'
 
 const options = defineOptionsMetadata({
   blockPcdn: {
-    defaultValue: false,
+    defaultValue: true,
     displayName: '尽可能阻止请求 PCDN',
+    hidden: true,
   },
   cdnOrder: {
     defaultValue: ['ali'] as string[],
@@ -42,7 +43,7 @@ const installHooks = () => {
           const headers = new Headers(result.headers)
           headers.delete('content-length')
           headers.delete('content-encoding')
-          return new Response(JSON.stringify(rewritten), {
+          return new page.Response(JSON.stringify(rewritten), {
             status: result.status,
             statusText: result.statusText,
             headers,
