@@ -34,7 +34,7 @@ const options = defineOptionsMetadata({
 export type Options = OptionsOfMetadata<typeof options>
 
 const switchDanmakuByCycle = (current: PlayerAgentDanmakuSwitchState | null) => {
-  if (lodash.isNil(current)) {
+  if (lodash.isNil(current) || !playerAgent.nativeApi?.setDanmakuSetting) {
     return null
   }
   const supported = playerAgent.getSupportedDanmakuStates()
@@ -42,8 +42,13 @@ const switchDanmakuByCycle = (current: PlayerAgentDanmakuSwitchState | null) => 
   const selected = cycleStatesMap[cycleStates].filter(state => supported.includes(state))
   const cycle = selected.length >= 2 ? selected : supported
   const target = cycle[(cycle.indexOf(current) + 1) % cycle.length]
-  for (let i = 0; i < supported.length && playerAgent.getDanmakuState() !== target; i++) {
-    playerAgent.toggleDanmaku()
+  if (playerAgent.getDanmakuState() !== target) {
+    const stateValues: Record<PlayerAgentDanmakuSwitchState, number> = { on: 1, concise: 2, off: 3 }
+    playerAgent.nativeApi.setDanmakuSetting(
+      supported.includes('concise')
+        ? { dmSwitchState: stateValues[target] }
+        : { dmSwitch: target === 'on', dmSwitchOut: target === 'on' },
+    )
   }
   return target
 }
@@ -92,6 +97,13 @@ const handleDanmakuSwitchClick = (e: MouseEvent) => {
   }
   const from = preClickState
   preClickState = null
+  if (
+    !lodash.isNil(from) &&
+    e.target === playerAgent.query.danmakuSwitch.sync() &&
+    playerAgent.nativeApi?.setDanmakuSetting
+  ) {
+    e.preventDefault()
+  }
   window.setTimeout(() => switchDanmakuByCycle(from), 0)
 }
 
@@ -105,15 +117,17 @@ const handleDanmakuSwitchKeydown = (e: KeyboardEvent) => {
   }
   const isDKey = e.key.toLowerCase() === 'd' || e.code.toLowerCase() === 'keyd'
   const hasModifier = e.ctrlKey || e.altKey || e.metaKey || e.shiftKey
-  if (!isDKey || hasModifier || e.repeat || isTyping()) {
+  if (!isDKey || hasModifier || isTyping()) {
     return
   }
-  if (lodash.isNil(playerAgent.getDanmakuState())) {
+  if (lodash.isNil(playerAgent.getDanmakuState()) || !playerAgent.nativeApi?.setDanmakuSetting) {
     return
   }
   e.preventDefault()
   e.stopImmediatePropagation()
-  runCustomDanmakuSwitch()
+  if (!e.repeat) {
+    runCustomDanmakuSwitch()
+  }
 }
 
 const enable = () => {

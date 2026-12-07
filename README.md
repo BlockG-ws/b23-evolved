@@ -48,27 +48,21 @@
 # 设置
 脚本启用后, 在网页左侧中央会有功能面板和设置面板的入口. 功能面板中包含适用于当前页面的一些功能入口, 设置面板中可以管理组件的开启/关闭, 修改组件选项, 以及安装/卸载组件和插件等.
 
-![sidebar](images/v2/side-panel.jpg)
-
-
 <img alt="settings-panel" src="images/v2/settings-panel.jpg" width="600">
 
 全新安装的脚本实际上没有任何功能, 你可以通过多种方式添加功能:
 
-打开设置面板, 进入左下的组件/插件/样式管理, 会有批量, 浏览, 和在线三个按钮, 以及下面还有个输入框可以用链接添加.
-- `批量`: 可以粘贴多个功能的在线链接并一次性安装.
-- `浏览`: 载入本地的功能文件.
-- `在线`: 打开在线仓库窗口.
+从设置面板侧栏底部打开 `功能库`.
 
-<img alt="manage-panel" src="images/v2/manage-panel.jpg" width="400">
-
+- 在功能库中搜索或筛选组件和插件, 点击功能卡片上的加号安装.
+- 点击搜索按钮右侧的 `链接添加`, 可以粘贴多个功能的在线链接并一次性安装.
 > 用链接安装需要对应文件的直链, 批量安装时逐行粘贴链接即可.
+
+- 点击 `本地浏览`, 载入本地的功能文件.
 
 如果你曾经使用过 v1 版, 可以利用 `v1 设置迁移` 组件将旧设置导入到 v2 中, 该工具将自动把里面开启的设置对应的组件下载并安装, 使用方法可以参考[这个文档](./doc/v1-migrate.md).
 
-最后, 在关于面板中, 可以查看脚本的详细版本号, 以及进行设置导入 / 导出等快捷操作.
-
-<img alt="about-panel" src="images/v2/about-panel.jpg" width="450">
+在设置面板的 `关于` 中, 可以查看脚本版本号, 也可以导入或导出设置.
 
 # 配置
 ## 最低配置
@@ -114,11 +108,6 @@
   <img src="https://contrib.rocks/image?repo=the1812/Bilibili-Evolved" />
 </a>
 
-## 文案翻译贡献者
-- [PleiadeSubaru](https://github.com/Etherrrr)
-- [Lets-Halloween](https://github.com/Lets-Halloween)
-- Joshuaふみひる
-
 ## 参与项目
 欢迎参考[代码贡献指南](CONTRIBUTING.md)来为项目添砖加瓦~
 
@@ -151,10 +140,6 @@
 
 # 相关推荐
 这些脚本/插件同样能够改善您在B站的体验, 相同的功能将不会整合到 Bilibili Evolved, 但会尽可能地适配
-
-## BewlyBewly
-作者: [Hakadao](https://github.com/hakadao)
-- [GitHub](https://github.com/BewlyBewly/BewlyBewly)
 
 ## pakku：哔哩哔哩弹幕过滤器
 作者: [xmcp](https://github.com/xmcp)
@@ -191,13 +176,10 @@
 ## [Touhou Tagger](https://github.com/the1812/Touhou-Tagger)
 ☯ 从 [THBWiki](https://thwiki.cc/) 自动填写东方 Project 同人音乐 CD 曲目信息
 
-## [Malware Patch](https://github.com/the1812/Malware-Patch)
-阻止中国流氓软件的管理员授权
+## [FontsReplace](https://github.com/the1812/FontsReplace)
+Windows 系统替换字体生成
 
 ## [dizzylab auto theme](https://github.com/the1812/dizzylab-auto-theme)
 [dizzylab](https://www.dizzylab.net/) 自适应 Stylus 主题, 跟随系统亮/暗设定
-
-## [Steam CSS](https://github.com/the1812/SteamCSS)
-为 [Steam](https://store.steampowered.com/) 的库和内置浏览器插入一段自定义的 CSS, 用于更换字体等
 
 ----

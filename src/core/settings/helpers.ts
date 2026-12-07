@@ -31,6 +31,15 @@ export const componentToSettings = <O extends UnknownOptions>(
   }
 }
 
+export const fillComponentOptionDefaults = (options: UnknownOptions, defaults: UnknownOptions) =>
+  lodash.defaultsDeep(
+    options,
+    lodash.pickBy(
+      defaults,
+      (value, key) => !Array.isArray(value) || lodash.get(options, key) === undefined,
+    ),
+  )
+
 /**
  * 判断是否为自定义组件
  * @param component 组件定义
@@ -58,6 +67,16 @@ const emptySettings: ComponentSettings = {
       },
     },
   ),
+}
+export const registerTemporaryComponentSettings = (component: ComponentMetadata) => {
+  const { name } = component
+  const existing = settings.userComponents[name]?.settings ?? settings.components[name]
+  const { options } = componentToSettings(component)
+  if (existing) {
+    fillComponentOptionDefaults(existing.options, options)
+  } else {
+    settings.components[name] = { enabled: true, options }
+  }
 }
 
 /**
@@ -89,11 +108,9 @@ export const getComponentSettings = <O extends UnknownOptions>(
   } else {
     componentMetadata = component
   }
-  if (isUserComponent(componentMetadata)) {
-    const { name } = componentMetadata
-    return (settings.userComponents[name]?.settings ?? emptySettings) as any
-  }
-  return settings.components[componentMetadata.name] as any
+  const { name } = componentMetadata
+  return (settings.userComponents[name]?.settings ??
+    settings.components[name]) as ComponentSettings<O>
 }
 
 /**
